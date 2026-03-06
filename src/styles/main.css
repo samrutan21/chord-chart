@@ -1,0 +1,1324 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Chord Chart Player – Styles
+   
+   Dark theme with vibrant accents. Organized into sections:
+   1.  Reset & Base
+   2.  Header
+   3.  Tab Bar
+   4.  Note Selector
+   5.  Chord Categories & Grid
+   6.  Modal
+   7.  Piano Keyboard
+   8.  Modal Actions & Add to Progression
+   9.  Progression Picker Overlay
+   10. Progressions View
+   11. Mini Piano & Chord Cards
+   12. Toast Notifications
+   13. No Results / Empty States
+   14. Scrollbar
+   15. Animations
+   16. Responsive
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ─── 1. Reset & Base ──────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 
+               Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+
+/* ─── 2. Header ────────────────────────────────────────────────── */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(22, 27, 34, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid #30363d;
+  /* macOS traffic light padding */
+  -webkit-app-region: drag;
+}
+
+.header-left,
+.header-right {
+  -webkit-app-region: no-drag;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.3px;
+  padding-left: 60px; /* Space for macOS traffic lights */
+}
+
+.app-icon {
+  font-size: 26px;
+}
+
+.search-container {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.search-input {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 9px 14px 9px 38px;
+  color: #e6edf3;
+  font-size: 14px;
+  width: 280px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #484f58;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+  width: 320px;
+}
+
+
+/* ─── 3. Tab Bar ───────────────────────────────────────────────── */
+
+.tab-bar {
+  position: sticky;
+  top: 53px; /* Below header */
+  z-index: 99;
+  background: rgba(13, 17, 23, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #21262d;
+  -webkit-app-region: no-drag;
+}
+
+.tab-bar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  gap: 4px;
+}
+
+.tab-btn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #8b949e;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: #c9d1d9;
+}
+
+.tab-btn.active {
+  color: #e6edf3;
+  border-bottom-color: #58a6ff;
+}
+
+.tab-icon {
+  font-size: 16px;
+}
+
+.tab-content {
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-content:not(.active) {
+  display: none;
+}
+
+
+/* ─── 4. Note Selector ─────────────────────────────────────────── */
+
+.main-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 28px 60px;
+}
+
+.note-selector {
+  margin-bottom: 36px;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #8b949e;
+  margin-bottom: 14px;
+}
+
+.note-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.note-btn {
+  width: 68px;
+  height: 64px;
+  border-radius: 14px;
+  border: 2px solid #30363d;
+  background: #161b22;
+  color: #e6edf3;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.note-btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--note-color);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.note-btn:hover {
+  border-color: var(--note-color);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.note-btn:hover::before {
+  opacity: 1;
+}
+
+.note-btn.active {
+  background: var(--note-color);
+  border-color: var(--note-color);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--note-color) 40%, transparent);
+}
+
+.note-btn.active::before {
+  opacity: 0;
+}
+
+.note-main {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.note-alt {
+  font-size: 10px;
+  color: #6e7681;
+  line-height: 1;
+}
+
+.note-btn.active .note-alt {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+
+/* ─── 5. Chord Categories & Grid ───────────────────────────────── */
+
+.chord-category {
+  margin-bottom: 28px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+.chord-category:nth-child(1) { animation-delay: 0.05s; }
+.chord-category:nth-child(2) { animation-delay: 0.10s; }
+.chord-category:nth-child(3) { animation-delay: 0.15s; }
+.chord-category:nth-child(4) { animation-delay: 0.20s; }
+.chord-category:nth-child(5) { animation-delay: 0.25s; }
+.chord-category:nth-child(6) { animation-delay: 0.30s; }
+.chord-category:nth-child(7) { animation-delay: 0.35s; }
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-left: 2px;
+}
+
+.category-accent {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.category-header h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #c9d1d9;
+}
+
+.category-count {
+  font-size: 11px;
+  color: #8b949e;
+  background: #21262d;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.chord-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chord-btn {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 14px 18px;
+  min-width: 120px;
+  text-align: left;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.chord-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(88, 166, 255, 0.06), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.chord-btn:hover {
+  border-color: #58a6ff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.chord-btn:hover::after {
+  opacity: 1;
+}
+
+.chord-btn:active {
+  transform: translateY(-1px);
+}
+
+.chord-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+  margin-bottom: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.chord-symbol {
+  font-size: 13px;
+  color: #58a6ff;
+  font-weight: 600;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.chord-formula {
+  font-size: 11px;
+  color: #6e7681;
+  font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ─── 6. Modal ─────────────────────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(1, 4, 9, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 20px;
+  padding: 36px 40px 28px;
+  max-width: 780px;
+  width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5),
+              0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1) translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #30363d;
+  background: #21262d;
+  color: #8b949e;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: #30363d;
+  color: #e6edf3;
+  transform: rotate(90deg);
+}
+
+.modal-title {
+  font-size: 30px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+
+.modal-subtitle {
+  text-align: center;
+  color: #58a6ff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.modal-info-row {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 28px;
+}
+
+.modal-info-item {
+  text-align: center;
+}
+
+.modal-info-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #6e7681;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.modal-info-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: #c9d1d9;
+}
+
+.formula-text {
+  font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.modal-hint {
+  text-align: center;
+  color: #484f58;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.modal-hint kbd {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: inherit;
+  font-size: 11px;
+  color: #8b949e;
+}
+
+
+/* ─── 7. Piano Keyboard ───────────────────────────────────────── */
+
+.piano-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  overflow-x: auto;
+}
+
+.piano-container {
+  display: inline-block;
+}
+
+.piano-keyboard {
+  position: relative;
+  display: inline-block;
+  background: #2d333b;
+  padding: 8px 6px 6px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+              0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.piano-key {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  transition: background 0.15s ease;
+}
+
+/* White keys */
+.piano-key.white {
+  background: linear-gradient(to bottom, #fefefe 0%, #f5f5f5 85%, #e8e8e8 100%);
+  border: 1px solid #bbb;
+  border-top: none;
+  border-radius: 0 0 7px 7px;
+  z-index: 1;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08),
+              inset 0 -1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.piano-key.white:hover {
+  background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+}
+
+.piano-key.white.highlighted {
+  background: linear-gradient(to bottom, #e3f0ff 0%, #d4e8ff 85%, #c5ddff 100%);
+  border-color: #a0c4e8;
+}
+
+/* Black keys */
+.piano-key.black {
+  background: linear-gradient(to bottom, #3a3a3a 0%, #222 60%, #1a1a1a 100%);
+  border: 1px solid #111;
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  z-index: 2;
+  padding-bottom: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35),
+              inset 0 -1px 2px rgba(255, 255, 255, 0.05);
+}
+
+.piano-key.black:hover {
+  background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+}
+
+.piano-key.black.highlighted {
+  background: linear-gradient(to bottom, #4a4a5a 0%, #2a2a3a 60%, #1a1a2a 100%);
+}
+
+/* Note markers (colored circles on highlighted keys) */
+.note-marker {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  letter-spacing: -0.3px;
+  transition: transform 0.2s ease;
+}
+
+.note-marker:hover {
+  transform: scale(1.15);
+}
+
+/* Root note gets extra emphasis */
+.note-marker.root {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25),
+              0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 2.5px solid rgba(255, 255, 255, 0.6);
+}
+
+
+/* ─── 8. Modal Actions & Add to Progression ────────────────────── */
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn-add-progression {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  color: #c9d1d9;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-add-progression:hover {
+  background: #30363d;
+  border-color: #58a6ff;
+  color: #e6edf3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-add-progression .btn-icon {
+  font-size: 18px;
+  font-weight: 700;
+  color: #58a6ff;
+}
+
+
+/* ─── 9. Progression Picker Overlay ────────────────────────────── */
+
+.picker-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(1, 4, 9, 0.6);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.picker-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.picker-content {
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 16px;
+  padding: 28px;
+  width: 420px;
+  max-width: 92%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.picker-overlay.active .picker-content {
+  transform: scale(1) translateY(0);
+}
+
+.picker-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.picker-adding-label {
+  font-size: 14px;
+  color: #58a6ff;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.picker-new-section {
+  margin-bottom: 16px;
+}
+
+.picker-new-row {
+  display: flex;
+  gap: 8px;
+}
+
+.picker-new-input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #e6edf3;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.picker-new-input::placeholder {
+  color: #484f58;
+}
+
+.picker-new-input:focus {
+  outline: none;
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+}
+
+.picker-new-input.input-error {
+  border-color: #f85149;
+  animation: shake 0.3s ease;
+}
+
+.picker-create-btn {
+  padding: 10px 16px;
+  background: #238636;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.picker-create-btn:hover {
+  background: #2ea043;
+}
+
+.picker-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #6e7681;
+  font-size: 12px;
+}
+
+.picker-divider::before,
+.picker-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #30363d;
+}
+
+.picker-list {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+}
+
+.picker-item:hover {
+  background: #21262d;
+  border-color: #58a6ff;
+}
+
+.picker-item-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #e6edf3;
+}
+
+.picker-item-count {
+  font-size: 12px;
+  color: #8b949e;
+}
+
+.picker-item-add {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #21262d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #58a6ff;
+  transition: background 0.15s ease;
+}
+
+.picker-item:hover .picker-item-add {
+  background: #58a6ff;
+  color: #fff;
+}
+
+.picker-empty {
+  text-align: center;
+  padding: 20px;
+  color: #6e7681;
+  font-size: 13px;
+}
+
+.picker-cancel-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  color: #8b949e;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.picker-cancel-btn:hover {
+  background: #21262d;
+  color: #e6edf3;
+}
+
+
+/* ─── 10. Progressions View ────────────────────────────────────── */
+
+.progressions-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.progressions-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.progressions-subtitle {
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  background: #238636;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover {
+  background: #2ea043;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(35, 134, 54, 0.3);
+}
+
+/* Progression Card */
+.progression-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.3s ease both;
+}
+
+.progression-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.progression-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progression-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.progression-meta {
+  font-size: 12px;
+  color: #8b949e;
+  background: #21262d;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.progression-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.prog-control-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #21262d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s ease;
+}
+
+.prog-control-btn:hover {
+  background: #30363d;
+  border-color: #484f58;
+}
+
+.prog-control-delete:hover {
+  background: #3d1e20;
+  border-color: #f85149;
+}
+
+.prog-control-export {
+  position: relative;
+}
+
+.prog-control-export:hover {
+  background: #1a3a2a;
+  border-color: #238636;
+}
+
+.export-icon {
+  font-size: 13px;
+}
+
+.progression-empty {
+  text-align: center;
+  padding: 20px;
+  color: #6e7681;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Chord Sequence Row */
+.chord-sequence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 0 10px;
+}
+
+.chord-arrow {
+  color: #484f58;
+  font-size: 18px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+
+/* ─── 11. Mini Piano & Chord Cards ────────────────────────────── */
+
+.chord-mini-card {
+  background: #21262d;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 150px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.chord-mini-card:hover {
+  border-color: #58a6ff;
+  background: #262c36;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.chord-mini-card.error {
+  color: #f85149;
+  cursor: default;
+}
+
+.mini-card-symbol {
+  font-size: 15px;
+  font-weight: 700;
+  color: #e6edf3;
+  margin-bottom: 8px;
+}
+
+.mini-piano-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+/* Mini piano keyboard overrides */
+.piano-keyboard.mini {
+  padding: 4px 3px 3px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.piano-keyboard.mini .piano-key.white {
+  border-radius: 0 0 3px 3px;
+  padding-bottom: 3px;
+}
+
+.piano-keyboard.mini .piano-key.black {
+  border-radius: 0 0 3px 3px;
+  padding-bottom: 3px;
+}
+
+/* Mini note markers */
+.note-marker.mini {
+  width: 14px;
+  height: 14px;
+  font-size: 0; /* Hide text in mini mode for clarity */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.note-marker.mini.root {
+  width: 14px;
+  height: 14px;
+  font-size: 0;
+  border-width: 2px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.3),
+              0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Mini card controls */
+.mini-card-controls {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.chord-mini-card:hover .mini-card-controls {
+  opacity: 1;
+}
+
+.mini-control-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #8b949e;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.mini-control-btn:hover:not(:disabled) {
+  background: #30363d;
+  color: #e6edf3;
+}
+
+.mini-control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mini-control-remove:hover:not(:disabled) {
+  background: #3d1e20;
+  border-color: #f85149;
+  color: #f85149;
+}
+
+
+/* ─── 12. Toast Notifications ──────────────────────────────────── */
+
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 20px;
+  background: #1c2128;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  color: #e6edf3;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.3s ease;
+  pointer-events: auto;
+}
+
+.toast.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.toast.success {
+  border-left: 3px solid #238636;
+}
+
+.toast.error {
+  border-left: 3px solid #f85149;
+}
+
+
+/* ─── 13. No Results / Empty States ────────────────────────────── */
+
+.no-results {
+  text-align: center;
+  padding: 60px 20px;
+  color: #8b949e;
+}
+
+.no-results-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.no-results p {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.no-results-hint {
+  font-size: 13px;
+  color: #6e7681;
+}
+
+
+/* ─── 14. Scrollbar ────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58;
+}
+
+/* Modal scrollbar */
+.modal-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+  background: #484f58;
+  border-radius: 3px;
+}
+
+
+/* ─── 15. Animations ───────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
+
+/* ─── 16. Responsive Adjustments ───────────────────────────────── */
+
+@media (max-width: 900px) {
+  .app-title {
+    padding-left: 10px;
+    font-size: 17px;
+  }
+  
+  .search-input {
+    width: 200px;
+  }
+  
+  .search-input:focus {
+    width: 240px;
+  }
+  
+  .note-btn {
+    width: 58px;
+    height: 56px;
+  }
+  
+  .chord-btn {
+    min-width: 100px;
+    padding: 10px 14px;
+  }
+  
+  .modal-content {
+    padding: 28px 20px 20px;
+  }
+  
+  .modal-title {
+    font-size: 24px;
+  }
+  
+  .piano-keyboard:not(.mini) {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+  
+  .progressions-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .chord-sequence {
+    gap: 6px;
+  }
+  
+  .chord-mini-card {
+    min-width: 130px;
+  }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" 
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <title>Chord Chart Player</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+  <!-- ═══ Header ═══════════════════════════════════════════════════ -->
+  <header class="app-header">
+    <div class="header-left">
+      <h1 class="app-title">
+        <span class="app-icon">🎹</span>
+        Chord Chart Player
+      </h1>
+    </div>
+    <div class="header-right">
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" 
+               id="search-input" 
+               class="search-input" 
+               placeholder="Search chords...  ( / )" 
+               autocomplete="off"
+               spellcheck="false">
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ Tab Bar ══════════════════════════════════════════════════ -->
+  <nav class="tab-bar">
+    <div class="tab-bar-inner">
+      <button class="tab-btn active" data-tab="chords">
+        <span class="tab-icon">🎵</span> Chords
+      </button>
+      <button class="tab-btn" data-tab="progressions">
+        <span class="tab-icon">📋</span> Progressions
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ Main Content ═════════════════════════════════════════════ -->
+  <main class="main-content">
+    
+    <!-- ─── Chords Tab ─────────────────────────────────────────── -->
+    <div id="chords-view" class="tab-content active">
+      <!-- Root Note Selector -->
+      <section class="note-selector" aria-label="Root Note Selector">
+        <h2 class="section-label">Select Root Note</h2>
+        <div id="note-buttons" class="note-buttons"></div>
+      </section>
+
+      <!-- Chord Categories Grid -->
+      <div id="chord-categories"></div>
+
+      <!-- No Results Message -->
+      <div id="no-results" class="no-results" style="display: none;">
+        <div class="no-results-icon">🔎</div>
+        <p>No chords found matching your search.</p>
+        <p class="no-results-hint">Try a different term like "major", "7th", or "sus".</p>
+      </div>
+    </div>
+
+    <!-- ─── Progressions Tab ───────────────────────────────────── -->
+    <div id="progressions-view" class="tab-content" style="display: none;">
+      <div class="progressions-header">
+        <div>
+          <h2 class="progressions-title">My Chord Progressions</h2>
+          <p class="progressions-subtitle">Build and save sequences of chords you like together</p>
+        </div>
+        <button id="create-progression-btn" class="btn-primary">
+          + New Progression
+        </button>
+      </div>
+
+      <div id="progressions-list"></div>
+
+      <div id="no-progressions" class="no-results" style="display: none;">
+        <div class="no-results-icon">📋</div>
+        <p>No progressions yet</p>
+        <p class="no-results-hint">
+          Browse the <strong>Chords</strong> tab, open a chord, and click 
+          <strong>"Add to Progression"</strong> to start building chord sequences!
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ Chord Detail Modal ═══════════════════════════════════════ -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div id="modal-content" class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      
+      <h2 id="modal-title" class="modal-title"></h2>
+      <p id="modal-subtitle" class="modal-subtitle"></p>
+
+      <div class="modal-info-row">
+        <div class="modal-info-item">
+          <div class="modal-info-label">Notes</div>
+          <div id="modal-notes" class="modal-info-value"></div>
+        </div>
+        <div class="modal-info-item">
+          <div class="modal-info-label">Formula</div>
+          <div id="modal-formula" class="modal-info-value formula-text"></div>
+        </div>
+      </div>
+
+      <div class="piano-wrapper">
+        <div id="piano-container" class="piano-container"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="add-to-progression-btn" class="btn-add-progression">
+          <span class="btn-icon">+</span> Add to Progression
+        </button>
+      </div>
+
+      <p class="modal-hint">Press <kbd>Esc</kbd> to close</p>
+    </div>
+  </div>
+
+  <!-- ═══ Progression Picker Overlay ═══════════════════════════════ -->
+  <div id="picker-overlay" class="picker-overlay" role="dialog" aria-modal="true">
+    <div id="picker-content" class="picker-content">
+      <h3 class="picker-title">Add to Progression</h3>
+      <p id="picker-adding-label" class="picker-adding-label"></p>
+
+      <div class="picker-new-section">
+        <div class="picker-new-row">
+          <input type="text" 
+                 id="picker-new-name" 
+                 class="picker-new-input" 
+                 placeholder="New progression name..."
+                 autocomplete="off"
+                 spellcheck="false"
+                 maxlength="60">
+          <button id="picker-create-btn" class="picker-create-btn">Create & Add</button>
+        </div>
+      </div>
+
+      <div class="picker-divider">
+        <span>or add to existing</span>
+      </div>
+
+      <div id="picker-list" class="picker-list"></div>
+
+      <button id="picker-cancel-btn" class="picker-cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ═══ Toast Notifications ══════════════════════════════════════ -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ═══ Scripts (loaded in dependency order) ═════════════════════ -->
+  <script src="js/data/chords.js"></script>
+  <script src="js/data/progressions-store.js"></script>
+  <script src="js/utils/music-theory.js"></script>
+  <script src="js/utils/midi-writer.js"></script>
+  <script src="js/components/piano-display.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/components/progression-picker.js"></script>
+  <script src="js/components/progressions-view.js"></script>
+  <script src="js/components/chord-browser.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
